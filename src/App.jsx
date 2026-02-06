@@ -2,8 +2,10 @@ import React, { useRef, useState, useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import bear from "./assets/bear.gif";
 import YesPage from "./YesPage";
+import loveSong from "./assets/perfect.mp3";
 
 export default function App() {
+
   const noRef = useRef(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
@@ -16,6 +18,17 @@ export default function App() {
   const handleNo = () => {
     window.alert("NO clicked – placeholder popup 💔");
   };
+
+  const handleFirstClick = () => {
+    if (audioRef.current) {
+      audioRef.current.muted = false; // unmute
+      audioRef.current.volume = 0.8; // optional: lower volume
+    }
+  };
+
+  const audioRef = useRef(null);
+
+
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -51,7 +64,10 @@ export default function App() {
       <Route
         path="/"
         element={
-          <div className="min-h-screen flex items-center justify-center bg-pink-100 relative overflow-hidden">
+
+          <div onClick={handleFirstClick} className="min-h-screen flex items-center justify-center bg-pink-100 relative overflow-hidden">
+            <audio ref={audioRef} src={loveSong} autoPlay loop muted />
+
             {/* Heart background */}
             <div className="absolute inset-0 flex items-center justify-center opacity-20">
               <div className="w-96 h-96 bg-red-400 rotate-45 relative">
@@ -89,6 +105,7 @@ export default function App() {
               </div>
             </div>
           </div>
+
         }
       />
 
