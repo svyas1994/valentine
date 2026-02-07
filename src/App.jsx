@@ -3,6 +3,7 @@ import { Routes, Route, useNavigate } from "react-router-dom";
 import bear from "./assets/bear.gif";
 import YesPage from "./YesPage";
 import loveSong from "./assets/perfect.mp3";
+import bear2 from "./assets/bear2.gif";
 
 export default function App() {
   const noRef = useRef(null);
@@ -24,6 +25,9 @@ export default function App() {
 
   // No button dodge effect
   useEffect(() => {
+    const img = new Image();
+    img.src = bear2;
+
     const handleMouseMove = (e) => {
       if (!noRef.current) return;
 
